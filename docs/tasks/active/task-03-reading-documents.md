@@ -62,9 +62,9 @@ Not in scope: sharing saved answers through git.
 Docs to update: Tech §2
 Verify: `node --test tests/cache.test.ts`
 
-- [ ] A valid answer is saved at once, and the same request then needs no call and no waiting.
-- [ ] A change to the PDF, the description, the prompt or the model causes a new request.
-- [ ] A failure is not saved.
-- [ ] A damaged saved file is ignored and requested again.
+- [x] A valid answer is saved at once, and the same request then needs no call and no waiting.
+- [x] A change to the PDF, the description, the prompt or the model causes a new request.
+- [x] A failure is not saved.
+- [x] A damaged saved file is ignored and requested again.
 - Commit (red): `test(extract): red for saved answers`
 - Commit (green): `feat(extract): reuse saved answers`

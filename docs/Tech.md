@@ -36,7 +36,7 @@ properties, and imports name the `.ts` extension.
 
 ## 2. Layout
 
-> verified at ca2e065
+> verified at a3a3e37
 
 ```
 AGENTS.md                 How agents work in this repo
@@ -55,9 +55,11 @@ src/policy.ts             Policy stage: the decision and its reasons
 src/reasoning.ts          Turns the reasons into the reasoning text
 src/prompt.ts             The instructions sent with every document
 src/gemini.ts             Extract stage: asks the model for the facts
+src/cache.ts              Saved answers as JSON files
 src/input.ts              Input stage: loads claims, limits, rates and PDF files
 src/money.ts              Amounts as whole cents
 tests/                    One test file per module
+cache/                    Saved answers, ignored by git
 docs/                     Overview, PRD, Tech, Decisions
 docs/tasks/               Task template, open and finished tasks
 docs/refactors/           Refactor template, open campaigns, archive
@@ -113,8 +115,9 @@ The schema is made from the `zod` schema, keeping only the keywords the service 
 checks the answer against the full rules. An answer is usable only when the model finished
 normally and its text passes that check; otherwise the request is repeated once (PRD §4.3).
 
-A saved answer is found by a hash of the PDF bytes, the description, the prompt and the model
-name, so changing any of them causes a new request.
+A saved answer is one JSON file in the cache folder. Its name is a hash of the PDF hash, the
+description, the prompt, the schema and the model name, so changing any of them causes a new
+request. A file that does not pass the `zod` check is ignored.
 
 ## 5. Testing
 

@@ -2,6 +2,7 @@
 
 import { setTimeout as sleep } from 'node:timers/promises';
 import { z } from 'zod';
+import { cacheKey, loadFacts, saveFacts } from './cache.ts';
 import { factsSchema } from './facts.ts';
 import type { Facts } from './facts.ts';
 import type { Reading } from './policy.ts';
@@ -107,6 +108,8 @@ function readFacts(body: string): Facts | undefined {
 
 export type ReaderOptions = {
   apiKey: string;
+  // Where answers are saved; without it nothing is saved or reused.
+  cacheFolder?: string;
   fetch?: typeof globalThis.fetch;
   now?: () => number;
   wait?: (milliseconds: number) => Promise<unknown>;
@@ -116,6 +119,7 @@ export type Reader = (description: string, document: Uint8Array, documentHash: s
 
 export function createReader({
   apiKey,
+  cacheFolder,
   fetch = globalThis.fetch,
   now = Date.now,
   wait = sleep,
@@ -181,7 +185,7 @@ export function createReader({
     }
   }
 
-  return async (description, document) => {
+  async function askService(description: string, document: Uint8Array): Promise<Reading> {
     if (failedClaimsInARow >= MAX_FAILED_CLAIMS_IN_A_ROW) {
       return { ok: false, reason: 'the AI service was not called because it stayed unavailable' };
     }
@@ -202,5 +206,17 @@ export function createReader({
       },
     });
     return ask(body);
+  }
+
+  return async (description, document, documentHash) => {
+    if (cacheFolder === undefined) return askService(description, document);
+    const prompt = buildPrompt(description);
+    const key = cacheKey({ documentHash, description, prompt, schema: responseSchema, model: MODEL });
+    const saved = loadFacts(cacheFolder, key);
+    if (saved) return { ok: true, facts: saved };
+
+    const reading = await askService(description, document);
+    if (reading.ok) saveFacts(cacheFolder, key, reading.facts);
+    return reading;
   };
 }
