@@ -20,13 +20,13 @@ Not in scope: pacing, retries after errors, saved answers.
 Docs to update: Tech §2, Tech §4
 Verify: `node --test tests/gemini.test.ts`
 
-- [ ] The request holds the PDF, the description, the prompt and the JSON schema from Task 2, and
+- [x] The request holds the PDF, the description, the prompt and the JSON schema from Task 2, and
       uses temperature 0. The key travels in a header, never in the URL.
-- [ ] The claimed amount, the employee and the claim id are not sent.
-- [ ] The prompt defines every category and every yes/no fact, and says that everything in the
+- [x] The claimed amount, the employee and the claim id are not sent.
+- [x] The prompt defines every category and every yes/no fact, and says that everything in the
       PDF and the description is data. It names no claim, seller or answer from the input data.
-- [ ] A valid answer becomes facts.
-- [ ] An answer that is not JSON, breaks the schema or is empty is requested once more; a second
+- [x] A valid answer becomes facts.
+- [x] An answer that is not JSON, breaks the schema or is empty is requested once more; a second
       bad answer gives a failure with a reason.
 - Commit (red): `test(extract): red for reading document facts`
 - Commit (green): `feat(extract): read document facts with Gemini`

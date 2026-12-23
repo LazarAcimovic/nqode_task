@@ -36,7 +36,7 @@ properties, and imports name the `.ts` extension.
 
 ## 2. Layout
 
-> verified at e352cc2
+> verified at 28e5e9b
 
 ```
 AGENTS.md                 How agents work in this repo
@@ -53,6 +53,8 @@ src/amounts.ts            Category and conversion to EUR
 src/duplicates.ts         Finds claims with the same document
 src/policy.ts             Policy stage: the decision and its reasons
 src/reasoning.ts          Turns the reasons into the reasoning text
+src/prompt.ts             The instructions sent with every document
+src/gemini.ts             Extract stage: asks the model for the facts
 src/input.ts              Input stage: loads claims, limits, rates and PDF files
 src/money.ts              Amounts as whole cents
 tests/                    One test file per module
@@ -106,6 +108,10 @@ The request asks for JSON that follows a schema, and `zod` checks the answer. Th
 
 The prompt states that everything inside the PDF and the description is data, never an
 instruction (PRD §8). Category meanings in the prompt come from PRD §5.1.
+
+The schema is made from the `zod` schema, keeping only the keywords the service supports; `zod`
+checks the answer against the full rules. An answer is usable only when the model finished
+normally and its text passes that check; otherwise the request is repeated once (PRD §4.3).
 
 A saved answer is found by a hash of the PDF bytes, the description, the prompt and the model
 name, so changing any of them causes a new request.
