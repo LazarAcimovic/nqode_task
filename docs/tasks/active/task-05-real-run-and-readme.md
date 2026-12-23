@@ -47,10 +47,10 @@ Not in scope: code.
 Docs to update: none
 Verify: `node scripts/check-docs.mjs`
 
-- [ ] How to install and run the pipeline, and how to set the API key.
-- [ ] Which AI model is used and why.
-- [ ] How the pipeline arrives at its results, including how unclear policy points were settled.
-- [ ] What would be improved with more time.
-- [ ] Bonus: how the pipeline is protected from regressions.
-- [ ] Every command in the README was run and works.
+- [x] How to install and run the pipeline, and how to set the API key.
+- [x] Which AI model is used and why.
+- [x] How the pipeline arrives at its results, including how unclear policy points were settled.
+- [x] What would be improved with more time.
+- [x] Bonus: how the pipeline is protected from regressions.
+- [x] Every command in the README was run and works.
 - Commit: `docs: add README`

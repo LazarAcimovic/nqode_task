@@ -36,9 +36,10 @@ properties, and imports name the `.ts` extension.
 
 ## 2. Layout
 
-> verified at 4819b2d
+> verified at 850604b
 
 ```
+README.md                 How to run it and how it decides
 AGENTS.md                 How agents work in this repo
 CLAUDE.md                 Points at AGENTS.md
 claims.csv                Input: the claims
@@ -64,6 +65,7 @@ src/cli.ts                Entry point of npm start
 src/check.ts              Entry point of npm run check: the regression check
 src/money.ts              Amounts as whole cents
 tests/                    One test file per module
+tests/expected.csv        Hand-checked expected results
 cache/                    Saved answers, ignored by git
 docs/                     Overview, PRD, Tech, Decisions
 docs/tasks/               Task template, open and finished tasks
