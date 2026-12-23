@@ -1,3 +1,5 @@
 # Git hooks are shell scripts and break with Windows line endings.
 * text=auto eol=lf
 *.pdf binary
+# Input data is committed byte for byte.
+claims.csv -text

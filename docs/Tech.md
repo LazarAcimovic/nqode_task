@@ -22,10 +22,10 @@
 | Part | Choice | State |
 |---|---|---|
 | Runtime | Node 24, which runs TypeScript files directly | Installed (24.11.0) |
-| Language | TypeScript, used for type checking only | To add |
+| Language | TypeScript, used for type checking only | Installed (7.1.2) |
 | AI model | `gemini-flash-lite-latest` through the Gemini REST API (per D-002) | Needs a key |
-| Checking model answers | `zod` | To add |
-| Reading and writing CSV | `csv-parse` and `csv-stringify` | To add |
+| Checking model answers | `zod` | Installed (4.6.7) |
+| Reading and writing CSV | `csv-parse` and `csv-stringify` | Installed (7.0.3, 6.9.0) |
 | Tests | Node's built-in test runner | Installed |
 
 Deliberately not installed: Express (per D-001), a Gemini SDK, a retry library, a bundler, a
@@ -36,13 +36,16 @@ properties, and imports name the `.ts` extension.
 
 ## 2. Layout
 
-> verified at fddba39
+> verified at 4ffe88b
 
 ```
 AGENTS.md                 How agents work in this repo
 CLAUDE.md                 Points at AGENTS.md
 claims.csv                Input: the claims
 documents/                Input: 40 PDF documents
+package.json              Dependencies and the test and typecheck commands
+tsconfig.json             Type checking settings
+.env.example              Template for the API key file
 docs/                     Overview, PRD, Tech, Decisions
 docs/tasks/               Task template, open and finished tasks
 docs/refactors/           Refactor template, open campaigns, archive

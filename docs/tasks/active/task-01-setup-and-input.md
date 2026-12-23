@@ -19,12 +19,12 @@ Not in scope: application code; the `start` and `check` scripts, which Task 4 ad
 Docs to update: Tech §1, Tech §2
 Verify: `node scripts/check-docs.mjs`
 
-- [ ] `package.json` is private, an ES module, needs Node 24, and has the scripts `test` (Node's
+- [x] `package.json` is private, an ES module, needs Node 24, and has the scripts `test` (Node's
       test runner over the `tests` folder) and `typecheck` (`tsc --noEmit`).
-- [ ] Only the packages from Tech §1 are installed, and the lock file is committed.
-- [ ] `tsconfig.json` is strict and allows only syntax that Node can strip, with `.ts` imports.
-- [ ] `.env.example` holds `GEMINI_API_KEY=` with no value and a comment on where to get a key.
-- [ ] `claims.csv` and all 40 PDF files are committed unchanged; `.env` is not.
+- [x] Only the packages from Tech §1 are installed, and the lock file is committed.
+- [x] `tsconfig.json` is strict and allows only syntax that Node can strip, with `.ts` imports.
+- [x] `.env.example` holds `GEMINI_API_KEY=` with no value and a comment on where to get a key.
+- [x] `claims.csv` and all 40 PDF files are committed unchanged; `.env` is not.
 - Commit: `chore: set up the project and add input data`
 
 ---
