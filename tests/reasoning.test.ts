@@ -206,3 +206,8 @@ test('explains the lines of an approval that have no limit', () => {
   assert.ok(!reason(taxi('14:00')).includes('no limit'));
   assert.ok(!reason({ items: [item(2, 'transport')], transportKind: 'public' }).includes('no limit'));
 });
+
+test('names a line without a limit on a document with another kind of transport', () => {
+  const items = [item(110, 'accommodation'), item(10, 'transport', { description: 'Parking' })];
+  mentions(reason({ items, nights: 1, transportKind: 'other' }), 'the policy sets no limit for Parking (10.00 EUR).');
+});
