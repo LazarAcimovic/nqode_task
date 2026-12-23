@@ -1,0 +1,31 @@
+#!/bin/sh
+# Keeps failing tests frozen (AGENTS.md §9): code commits may not touch tests, and
+# test commits may touch only tests and the active plans.
+
+TEST_PATHS='^tests/|\.test\.ts$'
+CHECKS='^(\.githooks|scripts)/'
+PLANS='^docs/(tasks|refactors)/active/'
+
+subject=$(grep -v '^#' "$1" | head -n 1)
+type=$(printf '%s\n' "$subject" | sed -nE 's/^([a-z]+)(\([^)]*\))?!?: .*/\1/p')
+staged=$(git diff --cached --name-only --no-renames)
+
+fail() {
+  printf 'commit-msg: %s\n%s\n' "$1" "$2" >&2
+  exit 1
+}
+
+case "$type" in
+  feat | fix | perf)
+    blocked=$(printf '%s\n' "$staged" | grep -E "$TEST_PATHS|$CHECKS")
+    [ -z "$blocked" ] || fail "a '$type' commit may not change tests or checks:" "$blocked"
+    ;;
+  test)
+    blocked=$(printf '%s\n' "$staged" | grep . | grep -vE "$TEST_PATHS|$PLANS")
+    [ -z "$blocked" ] || fail "a 'test' commit may change only tests and active plans:" "$blocked"
+    ticked=$(git diff --cached -U0 -- docs/tasks/active docs/refactors/active | grep -E '^\+- \[[xX]\]')
+    [ -z "$ticked" ] || fail "a 'test' commit may not tick a box:" "$ticked"
+    ;;
+esac
+
+exit 0

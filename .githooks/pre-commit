@@ -1,0 +1,6 @@
+#!/bin/sh
+# Checks the documents when a commit touches them (AGENTS.md §10).
+
+if git diff --cached --name-only | grep -qE '^(docs/|AGENTS\.md$|scripts/check-docs\.mjs$)'; then
+  node scripts/check-docs.mjs || exit 1
+fi
