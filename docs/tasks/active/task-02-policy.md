@@ -69,11 +69,11 @@ Not in scope: changing any decision.
 Docs to update: Tech §2
 Verify: `node --test tests/reasoning.test.ts`
 
-- [ ] Every result has one or two English sentences that name the amounts, limits and items
+- [x] Every result has one or two English sentences that name the amounts, limits and items
       behind the decision, with amounts as `22.00 EUR`.
-- [ ] `REJECTED` names every broken rule.
-- [ ] `MANUAL_REVIEW` says what the reviewer should check; duplicates list the other claim ids.
-- [ ] `APPROVED` says why the claim passes, for example the limit it is within.
-- [ ] No text contains `undefined`, `null`, `NaN` or a line break.
+- [x] `REJECTED` names every broken rule.
+- [x] `MANUAL_REVIEW` says what the reviewer should check; duplicates list the other claim ids.
+- [x] `APPROVED` says why the claim passes, for example the limit it is within.
+- [x] No text contains `undefined`, `null`, `NaN` or a line break.
 - Commit (red): `test(policy): red for the reasoning text`
 - Commit (green): `feat(policy): reasoning text`

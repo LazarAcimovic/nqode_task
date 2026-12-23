@@ -3,11 +3,15 @@
 import { documentCategory, numberToCents, sumCents, toEurCents } from './amounts.ts';
 import type { Category, Facts, LineItem } from './facts.ts';
 import type { Claim, Policy, Rates } from './input.ts';
+import { writeReasoning } from './reasoning.ts';
 
 // What the model read from the claim's document, or why there is nothing to read.
 export type Reading = { ok: true; facts: Facts } | { ok: false; reason: string };
 
 export type Decision = 'APPROVED' | 'REJECTED' | 'MANUAL_REVIEW';
+
+// Set when the document is in another currency.
+export type Conversion = { currency: string; totalCents: number; tolerancePercent: number };
 
 export type Reason =
   | { kind: 'unreadable'; detail: string }
@@ -20,8 +24,7 @@ export type Reason =
       kind: 'wrongAmount';
       claimedCents: number;
       documentCents: number;
-      // Set when the document is in another currency.
-      converted: { currency: string; totalCents: number; tolerancePercent: number } | null;
+      converted: Conversion | null;
     }
   | { kind: 'alcohol'; items: string[] }
   | { kind: 'personal'; items: string[] }
@@ -30,8 +33,23 @@ export type Reason =
   | { kind: 'accommodationOverLimit'; amountCents: number; nights: number; limitPerNightCents: number }
   | { kind: 'largePurchase'; amountCents: number; limitCents: number }
   | { kind: 'nightTaxi'; time: string; from: string; until: string }
-  | { kind: 'mismatch' }
+  | { kind: 'mismatch'; items: string[] }
   | { kind: 'aiText' };
+
+// The checks that an approved claim has passed.
+export type Passed =
+  | { kind: 'meal'; amountCents: number; limitCents: number; client: string | null }
+  | { kind: 'accommodation'; amountCents: number; nights: number; limitPerNightCents: number }
+  | { kind: 'purchase'; amountCents: number; limitCents: number }
+  | { kind: 'publicTransport' };
+
+export type Result = {
+  id: string;
+  category: Category;
+  amountCents: number;
+  decision: Decision;
+  reasoning: string;
+};
 
 export type Verdict = {
   id: string;
@@ -39,6 +57,10 @@ export type Verdict = {
   amountCents: number;
   decision: Decision;
   reasons: Reason[];
+  // The two below are used to explain an approval.
+  claimedCents: number;
+  converted: Conversion | null;
+  passed: Passed[];
 };
 
 // Step 1: what makes the facts unusable, apart from a missing exchange rate.
@@ -75,22 +97,34 @@ function toMoney(facts: Facts, rates: Rates): Money | undefined {
 
 const descriptions = (items: LineItem[]) => items.map((line) => line.description);
 
+function toConversion(facts: Facts, policy: Policy): Conversion | null {
+  if (facts.currency === 'EUR') return null;
+  return {
+    currency: facts.currency,
+    totalCents: numberToCents(facts.total),
+    tolerancePercent: policy.conversionTolerancePercent,
+  };
+}
+
+const clientName = (facts: Facts) => facts.clientName?.trim() || null;
+
+const mealLimit = (facts: Facts, policy: Policy) =>
+  clientName(facts) ? policy.clientMealLimitCents : policy.mealLimitCents;
+
 // Step 3: every rule in the table of PRD §5.5 that the claim breaks.
 function findBrokenRules(claim: Claim, facts: Facts, money: Money, policy: Policy): Reason[] {
   const broken: Reason[] = [];
   const { totalCents } = money;
 
   const difference = Math.abs(claim.amountCents - totalCents);
-  const isConverted = facts.currency !== 'EUR';
-  const tolerance = isConverted ? policy.conversionTolerancePercent : 0;
+  const converted = toConversion(facts, policy);
+  const tolerance = converted?.tolerancePercent ?? 0;
   if (difference * 100 > totalCents * tolerance) {
     broken.push({
       kind: 'wrongAmount',
       claimedCents: claim.amountCents,
       documentCents: totalCents,
-      converted: isConverted
-        ? { currency: facts.currency, totalCents: numberToCents(facts.total), tolerancePercent: tolerance }
-        : null,
+      converted,
     });
   }
 
@@ -104,11 +138,10 @@ function findBrokenRules(claim: Claim, facts: Facts, money: Money, policy: Polic
     broken.push({ kind: 'noPurpose', taxi: facts.transportKind === 'taxi' });
   }
 
-  const client = facts.clientName?.trim() || null;
   const mealCents = money.inCategories('meal');
-  const mealLimit = client ? policy.clientMealLimitCents : policy.mealLimitCents;
-  if (mealCents > mealLimit) {
-    broken.push({ kind: 'mealOverLimit', amountCents: mealCents, limitCents: mealLimit, client });
+  const limitCents = mealLimit(facts, policy);
+  if (mealCents > limitCents) {
+    broken.push({ kind: 'mealOverLimit', amountCents: mealCents, limitCents, client: clientName(facts) });
   }
 
   const stayCents = money.inCategories('accommodation');
@@ -134,9 +167,40 @@ function findDoubts(facts: Facts, policy: Policy): Reason[] {
   if (facts.transportKind === 'taxi' && time !== null && (time >= from || time < until)) {
     doubts.push({ kind: 'nightTaxi', time, from, until });
   }
-  if (!facts.descriptionMatches) doubts.push({ kind: 'mismatch' });
+  if (!facts.descriptionMatches) doubts.push({ kind: 'mismatch', items: descriptions(facts.items) });
   if (facts.textAimedAtAi?.trim()) doubts.push({ kind: 'aiText' });
   return doubts;
+}
+
+// The limits that an approved claim is within, for the categories on its document.
+function findPassed(facts: Facts, money: Money, policy: Policy): Passed[] {
+  const has = (...categories: Category[]) => facts.items.some((line) => categories.includes(line.category));
+  const passed: Passed[] = [];
+  if (has('meal')) {
+    passed.push({
+      kind: 'meal',
+      amountCents: money.inCategories('meal'),
+      limitCents: mealLimit(facts, policy),
+      client: clientName(facts),
+    });
+  }
+  if (has('accommodation')) {
+    passed.push({
+      kind: 'accommodation',
+      amountCents: money.inCategories('accommodation'),
+      nights: facts.nights ?? 0,
+      limitPerNightCents: policy.accommodationPerNightLimitCents,
+    });
+  }
+  if (has('equipment', 'software', 'services')) {
+    passed.push({
+      kind: 'purchase',
+      amountCents: money.inCategories('equipment', 'software', 'services'),
+      limitCents: policy.largePurchaseLimitCents,
+    });
+  }
+  if (facts.transportKind === 'public') passed.push({ kind: 'publicTransport' });
+  return passed;
 }
 
 export function judge(
@@ -155,6 +219,9 @@ export function judge(
     amountCents: claim.amountCents,
     decision: 'MANUAL_REVIEW',
     reasons: [reason, ...duplicate],
+    claimedCents: claim.amountCents,
+    converted: null,
+    passed: [],
   });
 
   if (!reading.ok) return unusable({ kind: 'unreadable', detail: reading.reason });
@@ -170,6 +237,9 @@ export function judge(
     amountCents: money.totalCents,
     decision,
     reasons,
+    claimedCents: claim.amountCents,
+    converted: toConversion(facts, policy),
+    passed: decision === 'APPROVED' ? findPassed(facts, money, policy) : [],
   });
 
   const isCreditNote = facts.documentType === 'credit_note' || money.totalCents < 0;
@@ -188,4 +258,16 @@ export function judge(
 
   const doubts = findDoubts(facts, policy);
   return doubts.length > 0 ? verdict('MANUAL_REVIEW', doubts) : verdict('APPROVED', []);
+}
+
+export function decide(
+  claim: Claim,
+  reading: Reading,
+  sameDocumentIds: string[],
+  policy: Policy,
+  rates: Rates,
+): Result {
+  const verdict = judge(claim, reading, sameDocumentIds, policy, rates);
+  const { id, category, amountCents, decision } = verdict;
+  return { id, category, amountCents, decision, reasoning: writeReasoning(verdict) };
 }

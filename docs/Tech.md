@@ -36,7 +36,7 @@ properties, and imports name the `.ts` extension.
 
 ## 2. Layout
 
-> verified at 1e8397a
+> verified at e352cc2
 
 ```
 AGENTS.md                 How agents work in this repo
@@ -52,6 +52,7 @@ src/facts.ts              Schema and type of the facts read from a document
 src/amounts.ts            Category and conversion to EUR
 src/duplicates.ts         Finds claims with the same document
 src/policy.ts             Policy stage: the decision and its reasons
+src/reasoning.ts          Turns the reasons into the reasoning text
 src/input.ts              Input stage: loads claims, limits, rates and PDF files
 src/money.ts              Amounts as whole cents
 tests/                    One test file per module
