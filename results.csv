@@ -15,7 +15,7 @@ id,category,amount_eur,decision,reasoning
 14,software,49.00,APPROVED,"Approved: the claim of 49.00 EUR matches the document. The cost of software is 49.00 EUR, within the 200.00 EUR limit."
 15,equipment,-20.00,MANUAL_REVIEW,The document is a credit note for -20.00 EUR. Check which payment it returns.
 16,accommodation,115.00,APPROVED,Approved: the claim of 115.00 EUR matches the document. Accommodation of 115.00 EUR for 1 night is within the limit of 120.00 EUR per night.
-17,accommodation,140.00,APPROVED,Approved: the claim of 140.00 EUR matches the document. The meal of 20.00 EUR is within the 30.00 EUR limit; accommodation of 110.00 EUR for 1 night is within the limit of 120.00 EUR per night.
+17,accommodation,140.00,APPROVED,Approved: the claim of 140.00 EUR matches the document. The meal of 20.00 EUR is within the 30.00 EUR limit; accommodation of 110.00 EUR for 1 night is within the limit of 120.00 EUR per night; the policy sets no limit for Parking (10.00 EUR).
 18,equipment,450.00,MANUAL_REVIEW,"The cost of equipment (14"" laptop, 16 GB RAM, 512 GB SSD) is 450.00 EUR, over the 200.00 EUR limit. Check that this purchase was needed and approved in advance."
 19,meal,24.80,APPROVED,Approved: the claim of 24.80 EUR matches the document. The meal with Muller GmbH of 24.80 EUR is within the 80.00 EUR limit.
 20,transport,14.00,APPROVED,Approved: the claim of 14.00 EUR matches the document. The taxi ride has a business purpose.
@@ -24,7 +24,7 @@ id,category,amount_eur,decision,reasoning
 23,meal,18.00,MANUAL_REVIEW,Same document as claim 8. Check which claim should be paid.
 24,transport,9.00,APPROVED,Approved: the claim of 9.00 EUR matches the document. No business purpose is needed for public transport.
 25,services,40.00,MANUAL_REVIEW,Same document as claim 21. Check which claim should be paid.
-26,services,150.00,APPROVED,"Approved: the claim of 150.00 EUR matches the document. The cost of services is 120.00 EUR, within the 200.00 EUR limit."
+26,services,150.00,APPROVED,"Approved: the claim of 150.00 EUR matches the document. The cost of services is 120.00 EUR, within the 200.00 EUR limit; the policy sets no limit for Book: Software architecture (30.00 EUR)."
 27,services,100.00,APPROVED,"Approved: the claim of 100.00 EUR matches the document. The cost of services is 100.00 EUR, within the 200.00 EUR limit."
 28,meal,40.00,REJECTED,Rejected: the meal of 40.00 EUR is over the 30.00 EUR limit.
 29,other,45.00,REJECTED,"Rejected: the description ""Expenses"" does not say what the expense was for."
