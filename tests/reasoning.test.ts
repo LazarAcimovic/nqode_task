@@ -91,7 +91,7 @@ test('names the categories and items of a large purchase and what to check', () 
   ];
   assert.equal(
     reason({ items }),
-    'The cost of equipment, software and services (14" laptop, Office suite license, Installation and setup) is 530.00 EUR, over the 200.00 EUR limit. Check that this purchase was needed and approved in advance.',
+    'The cost of equipment, software and services (14" laptop; Office suite license; Installation and setup) is 530.00 EUR, over the 200.00 EUR limit. Check that this purchase was needed and approved in advance.',
   );
   mentions(reason({ items: [item(250, 'software')] }), 'The cost of software (software item) is 250.00 EUR');
 });
@@ -118,6 +118,31 @@ test('quotes the description that does not say what the expense was for', () => 
     'Rejected: the claim has no description of what the expense was for.',
   );
   mentions(reason(unclear, undefined, [], 'two\nlines'), '"two lines"');
+});
+
+test('says what the claim described when a personal purchase differs from it', () => {
+  const items = [
+    item(40, 'other', { description: 'Wireless game controller', isPersonal: true }),
+    item(30, 'other', { description: 'Video game, sports simulation', isPersonal: true }),
+  ];
+  const described = 'Headset for online meetings';
+  const listed = 'Rejected: the document includes personal items (Wireless game controller; Video game, sports simulation)';
+  assert.equal(
+    reason({ items, descriptionMatches: false }, undefined, [], described),
+    `${listed}, but the claim says "${described}".`,
+  );
+  assert.equal(reason({ items }, undefined, [], described), `${listed}.`);
+  assert.equal(reason({ items, descriptionMatches: false }, undefined, [], '  '), `${listed}.`);
+  mentions(reason({ items, descriptionMatches: false }, undefined, [], 'two\nlines'), 'but the claim says "two lines"');
+});
+
+test('separates item names with semicolons in every list', () => {
+  const two = (extra: object = {}) => [
+    item(1, 'other', { description: 'Tea, green', ...extra }),
+    item(2, 'other', { description: 'Cup', ...extra }),
+  ];
+  mentions(reason({ items: two({ isAlcohol: true }) }), 'alcohol (Tea, green; Cup)');
+  mentions(reason({ items: two(), descriptionMatches: false }), 'describes (Tea, green; Cup)');
 });
 
 test('lists the other claims with the same document', () => {
