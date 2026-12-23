@@ -19,13 +19,13 @@ Not in scope: the decision.
 Docs to update: Tech §2
 Verify: `node --test tests/amounts.test.ts`
 
-- [ ] One schema describes the facts from Tech §4 and gives the TypeScript type; Task 3 reuses it.
-- [ ] The category is the one with the largest total amount, not the one with the most lines.
-- [ ] On a tie, the category that appears first on the document wins.
-- [ ] A credit note with one negative line gets that line's category.
-- [ ] An EUR amount is unchanged; another currency uses the printed rate, then the rates file.
-- [ ] A currency without a rate makes the facts unusable.
-- [ ] Halves round away from zero for positive and negative amounts, with no floating-point error
+- [x] One schema describes the facts from Tech §4 and gives the TypeScript type; Task 3 reuses it.
+- [x] The category is the one with the largest total amount, not the one with the most lines.
+- [x] On a tie, the category that appears first on the document wins.
+- [x] A credit note with one negative line gets that line's category.
+- [x] An EUR amount is unchanged; another currency uses the printed rate, then the rates file.
+- [x] A currency without a rate makes the facts unusable.
+- [x] Halves round away from zero for positive and negative amounts, with no floating-point error
       (`1.005` becomes `1.01`).
 - Commit (red): `test(policy): red for category and EUR amount`
 - Commit (green): `feat(policy): category and EUR amount`

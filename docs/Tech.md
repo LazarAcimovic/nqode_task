@@ -36,7 +36,7 @@ properties, and imports name the `.ts` extension.
 
 ## 2. Layout
 
-> verified at a1a44a2
+> verified at 4f86219
 
 ```
 AGENTS.md                 How agents work in this repo
@@ -48,6 +48,8 @@ tsconfig.json             Type checking settings
 .env.example              Template for the API key file
 policy.json               Input: the policy limits
 rates.json                Input: exchange rates, with date and source
+src/facts.ts              Schema and type of the facts read from a document
+src/amounts.ts            Category and conversion to EUR
 src/input.ts              Input stage: loads claims, limits, rates and PDF files
 src/money.ts              Amounts as whole cents
 tests/                    One test file per module
