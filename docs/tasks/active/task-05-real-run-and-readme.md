@@ -16,10 +16,10 @@ only the plan — read the rules from those sections, never from this Overview.
 
 Rules: PRD §4.5 (what is compared), Tech §5 (never copied from a program run)
 Not in scope: code.
-Docs to update: Tech §2
+Docs to update: none
 Verify: `node scripts/check-docs.mjs`
 
-- [ ] `expected.csv` in the `tests` folder holds id, category, amount and decision for all 40
+- [x] `expected.csv` in the `tests` folder holds id, category, amount and decision for all 40
       claims, read from the PDF files by hand before the first real run.
 - Commit: `test: add hand-checked expected results`
 
@@ -32,10 +32,10 @@ Not in scope: rules that mention a claim id, a file name or a seller; editing `r
 Docs to update: none
 Verify: `npm run check`
 
-- [ ] `npm start` finishes against the real model, and `results.csv` has 40 rows.
-- [ ] Every difference from the expected results is explained by a cause in the prompt or the
+- [x] `npm start` finishes against the real model, and `results.csv` has 40 rows.
+- [x] Every difference from the expected results is explained by a cause in the prompt or the
       code, and fixed there.
-- [ ] The reasoning of all 40 rows is read by a person and makes sense.
+- [x] The reasoning of all 40 rows is read by a person and makes sense.
 - Commit: `chore: add results.csv from a real run`
 
 ---

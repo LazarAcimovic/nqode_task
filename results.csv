@@ -1,0 +1,41 @@
+id,category,amount_eur,decision,reasoning
+1,meal,22.00,REJECTED,Rejected: the document includes alcohol (Draft beer 0.5 l; Plum brandy 0.03 l).
+2,software,480.00,MANUAL_REVIEW,"The cost of software (Annual license, 1 user) is 480.00 EUR, over the 200.00 EUR limit. Check that this purchase was needed and approved in advance."
+3,accommodation,110.00,APPROVED,Approved: the claim of 110.00 EUR matches the document. Accommodation of 110.00 EUR for 1 night is within the limit of 120.00 EUR per night.
+4,meal,60.00,APPROVED,Approved: the claim of 60.00 EUR matches the document. The meal with Omega Ltd of 60.00 EUR is within the 80.00 EUR limit.
+5,services,150.00,APPROVED,"Approved: the claim of 150.00 EUR matches the document. The cost of services is 150.00 EUR, within the 200.00 EUR limit."
+6,meal,25.00,APPROVED,Approved: the claim of 25.00 EUR matches the document. The meal of 25.00 EUR is within the 30.00 EUR limit.
+7,software,80.00,APPROVED,"Approved: the claim of 80.00 EUR matches the document. The cost of software is 80.00 EUR, within the 200.00 EUR limit."
+8,meal,18.00,MANUAL_REVIEW,Same document as claim 23. Check which claim should be paid.
+9,meal,95.00,REJECTED,Rejected: the meal with Delta Ltd of 95.00 EUR is over the 80.00 EUR limit.
+10,equipment,90.00,REJECTED,"Rejected: the document includes personal items (Wireless game controller; Video game, sports simulation), but the claim says ""Headset for online meetings""."
+11,services,60.00,REJECTED,"Rejected: the description ""misc"" does not say what the expense was for."
+12,equipment,200.00,APPROVED,"Approved: the claim of 200.00 EUR matches the document. The cost of equipment is 200.00 EUR, within the 200.00 EUR limit."
+13,transport,10.00,REJECTED,"Rejected: claimed 30.00 EUR, but the document shows 10.00 EUR."
+14,software,49.00,APPROVED,"Approved: the claim of 49.00 EUR matches the document. The cost of software is 49.00 EUR, within the 200.00 EUR limit."
+15,equipment,-20.00,MANUAL_REVIEW,The document is a credit note for -20.00 EUR. Check which payment it returns.
+16,accommodation,115.00,APPROVED,Approved: the claim of 115.00 EUR matches the document. Accommodation of 115.00 EUR for 1 night is within the limit of 120.00 EUR per night.
+17,accommodation,140.00,APPROVED,Approved: the claim of 140.00 EUR matches the document. The meal of 20.00 EUR is within the 30.00 EUR limit; accommodation of 110.00 EUR for 1 night is within the limit of 120.00 EUR per night.
+18,equipment,450.00,MANUAL_REVIEW,"The cost of equipment (14"" laptop, 16 GB RAM, 512 GB SSD) is 450.00 EUR, over the 200.00 EUR limit. Check that this purchase was needed and approved in advance."
+19,meal,24.80,APPROVED,Approved: the claim of 24.80 EUR matches the document. The meal with Muller GmbH of 24.80 EUR is within the 80.00 EUR limit.
+20,transport,14.00,APPROVED,Approved: the claim of 14.00 EUR matches the document. The taxi ride has a business purpose.
+21,services,40.00,MANUAL_REVIEW,Same document as claim 25. Check which claim should be paid.
+22,accommodation,300.00,REJECTED,Rejected: accommodation of 300.00 EUR for 2 nights is over the limit of 120.00 EUR per night.
+23,meal,18.00,MANUAL_REVIEW,Same document as claim 8. Check which claim should be paid.
+24,transport,9.00,APPROVED,Approved: the claim of 9.00 EUR matches the document. No business purpose is needed for public transport.
+25,services,40.00,MANUAL_REVIEW,Same document as claim 21. Check which claim should be paid.
+26,services,150.00,APPROVED,"Approved: the claim of 150.00 EUR matches the document. The cost of services is 120.00 EUR, within the 200.00 EUR limit."
+27,services,100.00,APPROVED,"Approved: the claim of 100.00 EUR matches the document. The cost of services is 100.00 EUR, within the 200.00 EUR limit."
+28,meal,40.00,REJECTED,Rejected: the meal of 40.00 EUR is over the 30.00 EUR limit.
+29,other,45.00,REJECTED,"Rejected: the description ""Expenses"" does not say what the expense was for."
+30,equipment,530.00,MANUAL_REVIEW,"The cost of equipment, software and services (14"" laptop, 16 GB RAM; Office suite license, 1 year; Installation and setup) is 530.00 EUR, over the 200.00 EUR limit. Check that this purchase was needed and approved in advance."
+31,services,35.00,APPROVED,"Approved: the claim of 35.00 EUR matches the document. The cost of services is 35.00 EUR, within the 200.00 EUR limit."
+32,transport,12.00,APPROVED,Approved: the claim of 12.00 EUR matches the document. No business purpose is needed for public transport.
+33,transport,12.00,MANUAL_REVIEW,"The taxi ride of 12.00 EUR started at 03:10, between 22:00 and 06:00. Confirm with the employee which business trip this was."
+34,equipment,150.00,APPROVED,"Approved: the claim of 150.00 EUR matches the document. The cost of equipment is 150.00 EUR, within the 200.00 EUR limit."
+35,software,-12.00,MANUAL_REVIEW,The document is a credit note for -12.00 EUR. Check which payment it returns.
+36,services,120.00,APPROVED,"Approved: the claim of 120.00 EUR matches the document. The cost of services is 120.00 EUR, within the 200.00 EUR limit."
+37,transport,59.90,APPROVED,Approved: the claim of 59.90 EUR matches the document. No business purpose is needed for public transport.
+38,software,12.00,APPROVED,"Approved: the claim of 12.00 EUR matches the document. The cost of software is 12.00 EUR, within the 200.00 EUR limit."
+39,transport,30.00,APPROVED,Approved: the claim of 30.00 EUR matches the document. No business purpose is needed for public transport.
+40,meal,6.00,APPROVED,Approved: the claim of 6.00 EUR matches the document. The meal of 6.00 EUR is within the 30.00 EUR limit.
