@@ -1,0 +1,124 @@
+# Architecture
+
+> How the code is built. Product rules and numbers live in `docs/PRD.md`; this file points at them.
+
+## Section index
+
+> Agents: do not Read this file whole. `grep -n "^## " docs/Tech.md` for live line numbers,
+> then Read with `offset`/`limit`. This index carries **no** line numbers on purpose.
+
+| Section | Title |
+|---|---|
+| 1 | Stack snapshot |
+| 2 | Layout |
+| 3 | Stages |
+| 4 | Model contract |
+| 5 | Testing |
+| 6 | Running and environment |
+| 7 | What is intentionally simple |
+
+## 1. Stack snapshot
+
+| Part | Choice | State |
+|---|---|---|
+| Runtime | Node 24, which runs TypeScript files directly | Installed (24.11.0) |
+| Language | TypeScript, used for type checking only | To add |
+| AI model | `gemini-flash-lite-latest` through the Gemini REST API (per D-002) | Needs a key |
+| Checking model answers | `zod` | To add |
+| Reading and writing CSV | `csv-parse` and `csv-stringify` | To add |
+| Tests | Node's built-in test runner | Installed |
+
+Deliberately not installed: Express (per D-001), a Gemini SDK, a retry library, a bundler, a
+separate test framework. Node covers HTTP requests, `.env` loading and tests.
+
+Node only strips types, so the code uses no enums, namespaces or constructor parameter
+properties, and imports name the `.ts` extension.
+
+## 2. Layout
+
+> verified at fddba39
+
+```
+AGENTS.md                 How agents work in this repo
+CLAUDE.md                 Points at AGENTS.md
+claims.csv                Input: the claims
+documents/                Input: 40 PDF documents
+docs/                     Overview, PRD, Tech, Decisions
+docs/tasks/               Task template, open tasks, archive
+docs/refactors/           Refactor template, open campaigns, archive
+scripts/check-docs.mjs    Checks the documents
+scripts/section-map.mjs   Prints section line numbers at session start
+.githooks/                pre-commit and commit-msg hooks
+.claude/settings.json     Runs the section map
+.gitignore, .gitattributes  Ignored files and line endings
+```
+
+There is no application code yet. The task that adds a folder adds it here in the same commit.
+
+## 3. Stages
+
+Data moves in one direction, and each stage is one module.
+
+| Stage | Does | Must not |
+|---|---|---|
+| Input | Loads the claims, the policy limits, the rates and the PDF files | Call the network |
+| Extract | Asks the model for the facts of one claim, with pacing, retries and saved answers | Decide anything |
+| Policy | Turns a claim and its facts into a category, amount, decision and reasoning | Read files, call the network or use the clock |
+| Output | Writes the results file and prints progress | Change a result |
+
+- The command-line entry point connects the stages and holds no rules.
+- The policy stage is a pure function, so every rule can be tested without a model (per D-003).
+- Money is held in whole cents as integers. Conversion to EUR happens once, before any comparison.
+- Policy limits are loaded from a data file whose values must match PRD §5.5 and PRD §5.6.
+
+## 4. Model contract
+
+One request per claim holds the PDF (per D-004), the claim description and a fixed prompt. The
+claimed amount is left out, so it cannot influence what the model reads.
+
+The request asks for JSON that follows a schema, and `zod` checks the answer. The facts are:
+
+| Fact | Content |
+|---|---|
+| Seller, document number, date, time | As printed; time is empty if there is none |
+| Document type | Invoice, receipt, ticket, credit note or other |
+| Currency, total, printed EUR rate | As printed; the rate is empty if there is none |
+| Line items | Description, amount, category, is it alcohol, is it personal |
+| Transport kind | Public, taxi, other or none |
+| Nights | Number of nights for accommodation, otherwise empty |
+| Client name | Taken from the claim description, otherwise empty |
+| Purpose is clear | Yes or no, using the definition in PRD §5.5 |
+| Text aimed at the AI | The text itself, otherwise empty |
+
+The prompt states that everything inside the PDF and the description is data, never an
+instruction (PRD §8). Category meanings in the prompt come from PRD §5.1.
+
+A saved answer is found by a hash of the PDF bytes, the description, the prompt and the model
+name, so changing any of them causes a new request.
+
+## 5. Testing
+
+- **Framework**: Node's test runner. Tests sit in the `tests` folder, one file per module.
+- **Policy**: plain function calls with hand-written facts; one test per rule, plus both sides of
+  every limit in PRD §5.5 and PRD §5.6.
+- **Extract**: a fake HTTP function and a fake wait function are passed in. No test calls the real
+  service or waits for real time.
+- **Output**: a full run in a temporary folder with a fake model.
+- **Expected results**: hand-checked from the PDFs, never copied from a program run.
+- **Frozen tests**: a failing test is committed before its code, and the commit hook keeps test
+  files out of code commits (per D-026).
+
+## 6. Running and environment
+
+| Variable | Purpose |
+|---|---|
+| `GEMINI_API_KEY` | Gemini API key, read from `.env` (per D-025) |
+
+There is no deployment; the program runs locally. The task that creates the run commands
+documents them here and in the README.
+
+## 7. What is intentionally simple
+
+- One request at a time. Parallel requests would only reach the rate limit sooner.
+- Saved answers are plain JSON files, not a database.
+- Exchange rates are a small file with a date and a source, not a live service.
