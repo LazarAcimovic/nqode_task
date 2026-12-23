@@ -11,7 +11,7 @@ const capitalize = (text: string) => text.charAt(0).toUpperCase() + text.slice(1
 const uncapitalize = (text: string) => text.charAt(0).toLowerCase() + text.slice(1);
 const list = (parts: string[]) =>
   parts.length < 2 ? parts.join('') : `${parts.slice(0, -1).join(', ')} and ${parts.at(-1)}`;
-const named = (items: string[]) => items.map((item) => oneLine(item) || 'unnamed item').join(', ');
+const named = (items: string[]) => items.map((item) => oneLine(item) || 'unnamed item').join('; ');
 const nightCount = (nights: number) => (nights === 1 ? '1 night' : `${nights} nights`);
 const meal = (client: string | null) => (client ? `the meal with ${oneLine(client)}` : 'the meal');
 
@@ -48,8 +48,11 @@ function finding(reason: Reason, amountCents: number): string {
     }
     case 'alcohol':
       return `the document includes alcohol (${named(reason.items)})`;
-    case 'personal':
-      return `the document includes personal items (${named(reason.items)})`;
+    case 'personal': {
+      const found = `the document includes personal items (${named(reason.items)})`;
+      const claimed = oneLine(reason.claimed ?? '');
+      return claimed ? `${found}, but the claim says "${claimed}"` : found;
+    }
     case 'noPurpose':
       return missingPurpose(reason);
     case 'mealOverLimit':

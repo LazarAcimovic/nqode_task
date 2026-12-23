@@ -27,7 +27,8 @@ export type Reason =
       converted: Conversion | null;
     }
   | { kind: 'alcohol'; items: string[] }
-  | { kind: 'personal'; items: string[] }
+  // `claimed` is the description when the document shows something else than it says.
+  | { kind: 'personal'; items: string[]; claimed: string | null }
   | { kind: 'noPurpose'; taxi: boolean; description: string }
   | { kind: 'mealOverLimit'; amountCents: number; limitCents: number; client: string | null }
   | { kind: 'accommodationOverLimit'; amountCents: number; nights: number; limitPerNightCents: number }
@@ -146,7 +147,10 @@ function findBrokenRules(claim: Claim, facts: Facts, money: Money, policy: Polic
   if (alcohol.length > 0) broken.push({ kind: 'alcohol', items: descriptions(alcohol) });
 
   const personal = facts.items.filter((line) => line.isPersonal);
-  if (personal.length > 0) broken.push({ kind: 'personal', items: descriptions(personal) });
+  if (personal.length > 0) {
+    const claimed = facts.descriptionMatches ? null : claim.description;
+    broken.push({ kind: 'personal', items: descriptions(personal), claimed });
+  }
 
   if (!facts.purposeIsClear && facts.transportKind !== 'public') {
     const taxi = facts.transportKind === 'taxi';

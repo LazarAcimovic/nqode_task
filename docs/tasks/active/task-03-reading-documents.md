@@ -28,7 +28,7 @@ Verify: `node --test tests/gemini.test.ts`
 - [x] A valid answer becomes facts.
 - [x] An answer that is not JSON, breaks the schema or is empty is requested once more; a second
       bad answer gives a failure with a reason.
-- [ ] The prompt keeps an unclear purpose apart from a description that does not match.
+- [x] The prompt keeps an unclear purpose apart from a description that does not match.
 - Commit (red): `test(extract): red for reading document facts`
 - Commit (green): `feat(extract): read document facts with Gemini`
 
