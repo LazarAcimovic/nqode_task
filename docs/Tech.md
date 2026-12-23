@@ -44,7 +44,7 @@ CLAUDE.md                 Points at AGENTS.md
 claims.csv                Input: the claims
 documents/                Input: 40 PDF documents
 docs/                     Overview, PRD, Tech, Decisions
-docs/tasks/               Task template, open tasks, archive
+docs/tasks/               Task template, open and finished tasks
 docs/refactors/           Refactor template, open campaigns, archive
 scripts/check-docs.mjs    Checks the documents
 scripts/section-map.mjs   Prints section line numbers at session start
@@ -88,6 +88,7 @@ The request asks for JSON that follows a schema, and `zod` checks the answer. Th
 | Nights | Number of nights for accommodation, otherwise empty |
 | Client name | Taken from the claim description, otherwise empty |
 | Purpose is clear | Yes or no, using the definition in PRD §5.5 |
+| Description matches | Yes or no: does the document show what the claim describes |
 | Text aimed at the AI | The text itself, otherwise empty |
 
 The prompt states that everything inside the PDF and the description is data, never an

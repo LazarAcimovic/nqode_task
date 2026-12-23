@@ -1,6 +1,6 @@
 #!/bin/sh
 # Keeps failing tests frozen (AGENTS.md §9): code commits may not touch tests, and
-# test commits may touch only tests and the active plans.
+# test commits may touch only tests and the active plans. Also rejects self-attribution (§11).
 
 TEST_PATHS='^tests/|\.test\.ts$'
 CHECKS='^(\.githooks|scripts)/'
@@ -14,6 +14,9 @@ fail() {
   printf 'commit-msg: %s\n%s\n' "$1" "$2" >&2
   exit 1
 }
+
+credit=$(grep -v '^#' "$1" | grep -iE '^co-authored-by:|generated with')
+[ -z "$credit" ] || fail "commits carry no co-author or tool credit:" "$credit"
 
 case "$type" in
   feat | fix | perf)

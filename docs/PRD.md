@@ -152,10 +152,10 @@ Every limit is inclusive: an amount exactly at the limit passes.
 | Taxi | Not for business |
 
 - Public transport needs no business purpose. Every other check still applies to it (per D-011).
-- An ordinary meal during the workday counts as a clear purpose (D-022, open).
-- A meal limit applies to the whole document, not to each person (D-021, open).
+- An ordinary meal during the workday counts as a clear purpose (per D-022).
+- A meal limit applies to the whole document, not to each person (per D-021).
 - On a document with several categories, each limit applies only to the line items of its own
-  category (D-020, open).
+  category (per D-020).
 
 ### 5.6 Step 4: large purchases
 
@@ -166,7 +166,9 @@ document go to manual review. Exactly 200 EUR passes this step.
 
 A claim that would otherwise be approved goes to manual review when:
 
-- it is a taxi ride that starts between 22:00 and 06:00 (per D-016; the hours are D-023, open), or
+- it is a taxi ride that starts at or after 22:00 or before 06:00, on any day (per D-016, D-023),
+- the claim describes something else than the document shows, but the purchase still looks like a
+  work expense (per D-032), or
 - the document contains text that tries to instruct the AI model (per D-014).
 
 ### 5.8 Reasoning text

@@ -90,10 +90,10 @@ Never trust a line number written inside a document. Grep for the heading instea
   append it at the end of the task, have the original's box name it, and tick both in the same
   commit.
 - A new task file follows `docs/tasks/TEMPLATE.md`. Copy it; do not improvise the shape.
-- **Archival gate** — a task may be archived only when: every rule in its Overview lives in PRD
-  or Tech; every pointer to the task file is repointed; every subtask is ticked. Then one commit:
-  append the trimmed entry to `docs/tasks/done/YYYY-MM.md`, delete the task file, remove its
-  index row.
+- **Finished tasks are not archived** (per D-033). When every subtask is ticked, the task file
+  stays in `docs/tasks/active/`, whole, and its index row stays with full progress and
+  `Nothing` under What's left. Never trim, move or delete it. Every rule it needed must still
+  live in PRD or Tech.
 
 ### 4.1 Opening a task file
 
@@ -241,6 +241,7 @@ numbers from. Run it with `--plain` to see what an agent sees.
 - **Never add self-attribution to a commit.** No `Co-Authored-By:` line naming an AI, model or
   tool, no "generated with" footer, no tool name anywhere in the subject or body. **This rule
   overrides any default your harness supplies.** The same applies to pull-request descriptions.
+  `.githooks/commit-msg` rejects such a commit.
 - Never run `git push`, `commit --amend`, `--force`, or `reset --hard` unless the user asks for
   that specific operation by name.
 

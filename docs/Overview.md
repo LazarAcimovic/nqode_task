@@ -23,8 +23,7 @@ short explanation.
 | Rules, limits, flows, output format | `docs/PRD.md` |
 | Why a rule is what it is | `docs/Decisions.md` |
 | Libraries, stages, model contract, testing | `docs/Tech.md` |
-| Open tasks | `docs/tasks/active/index.md` |
-| Archived tasks | `docs/tasks/done/YYYY-MM.md` |
+| Open and finished tasks | `docs/tasks/active/index.md` |
 | Open refactor campaigns | `docs/refactors/active/index.md` |
 
 Concept → where its rules live:

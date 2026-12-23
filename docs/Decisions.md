@@ -143,29 +143,29 @@
 
 ### D-020 — How do the limits apply to a document with several categories?
 
-**Decided:** 2026-12-23 · **Status:** OPEN
-**Answer:** Proposed: each limit applies only to the line items of its own category. The 200 EUR limit applies to equipment, software and services together.
+**Decided:** 2026-12-23 · **Status:** Accepted
+**Answer:** Each limit applies only to the line items of its own category. The 200 EUR limit applies to equipment, software and services together.
 **Lives in:** PRD §5.5, PRD §5.6
-**Why:** Claim 17 is a 140 EUR hotel invoice with a 110 EUR room, a 20 EUR dinner and 10 EUR parking. The proposal approves it; comparing the full 140 EUR with 120 EUR would reject it.
+**Why:** Claim 17 is a 140 EUR hotel invoice with a 110 EUR room, a 20 EUR dinner and 10 EUR parking. It is approved; comparing the full 140 EUR with 120 EUR would reject it.
 
 ### D-021 — Is the client meal limit per document or per person?
 
-**Decided:** 2026-12-23 · **Status:** OPEN
-**Answer:** Proposed: per document.
+**Decided:** 2026-12-23 · **Status:** Accepted
+**Answer:** Per document.
 **Lives in:** PRD §5.5
-**Why:** Claim 9 is 95 EUR for three people. The proposal rejects it; a limit per person would approve it. The policy mentions no number of people.
+**Why:** Claim 9 is 95 EUR for three people. It is rejected; a limit per person would approve it. The policy mentions no number of people.
 
 ### D-022 — Is "Lunch during the workday" a clear business purpose?
 
-**Decided:** 2026-12-23 · **Status:** OPEN
-**Answer:** Proposed: yes.
+**Decided:** 2026-12-23 · **Status:** Accepted
+**Answer:** Yes.
 **Lives in:** PRD §5.5
 **Why:** Claim 6 depends on it. The policy allows ordinary meals up to 30 EUR without asking for a client or a trip.
 
 ### D-023 — Which hours make a taxi ride doubtful?
 
-**Decided:** 2026-12-23 · **Status:** OPEN
-**Answer:** Proposed: a start between 22:00 and 06:00, on any day.
+**Decided:** 2026-12-23 · **Status:** Accepted
+**Answer:** A start between 22:00 and 06:00, on any day.
 **Lives in:** PRD §5.7
 **Why:** D-016 needs a general rule. A fixed window gives the same result every time, unlike asking the model whether a ride looks suspicious.
 
@@ -224,3 +224,31 @@
 **Answer:** No. Input and output are files.
 **Lives in:** —
 **Why:** A run handles about 40 claims, which fit in memory without paging or search.
+
+### D-032 — What if the claim describes something else than the document shows, but it is still for work?
+
+**Decided:** 2026-12-23 · **Status:** Accepted
+**Answer:** `MANUAL_REVIEW`.
+**Lives in:** PRD §5.7
+**Why:** The description may simply be wrong. A personal purchase is different and is rejected (claim 10).
+
+### D-033 — Are finished task files archived?
+
+**Decided:** 2026-12-23 · **Status:** Accepted
+**Answer:** No. They stay whole in the active folder, with every box ticked.
+**Lives in:** AGENTS §4
+**Why:** The people who review this assignment should be able to see how the work was planned.
+
+### D-034 — Are the agent defaults in D-017 and D-019 confirmed?
+
+**Decided:** 2026-12-23 · **Status:** Accepted
+**Answer:** Yes, both: the claimed amount for unreadable documents, and stopping after 3 failed claims in a row.
+**Lives in:** PRD §4.2, PRD §4.3
+**Why:** The user confirmed them before implementation started.
+
+### D-035 — What is cut first if time runs out?
+
+**Decided:** 2026-12-23 · **Status:** Accepted
+**Answer:** The regression check command and its expected results. The README then only describes them.
+**Lives in:** PRD §4.5
+**Why:** The assignment treats regression protection as a bonus and accepts a description.
