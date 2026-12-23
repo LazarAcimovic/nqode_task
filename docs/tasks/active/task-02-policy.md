@@ -77,5 +77,6 @@ Verify: `node --test tests/reasoning.test.ts`
 - [x] No text contains `undefined`, `null`, `NaN` or a line break.
 - [x] The text names only the categories on the document, the purchased items, the reason a taxi passes, and the description that lacks a purpose.
 - [x] A personal purchase that differs from the claim says what the claim described, and item lists stay readable when names contain commas.
+- [ ] An approval also explains the amount of lines that have no limit.
 - Commit (red): `test(policy): red for the reasoning text`
 - Commit (green): `feat(policy): reasoning text`

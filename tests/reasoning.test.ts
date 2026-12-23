@@ -187,3 +187,22 @@ test('writes one or two plain sentences with no missing values or line breaks', 
     assert.match(text, /^[A-Z].*\.$/);
   }
 });
+
+test('explains the lines of an approval that have no limit', () => {
+  const items = [
+    item(120, 'services', { description: 'Course' }),
+    item(30, 'other', { description: 'Book: Software architecture' }),
+  ];
+  assert.equal(
+    reason({ items }),
+    'Approved: the claim of 150.00 EUR matches the document. The cost of services is 120.00 EUR, within the 200.00 EUR limit; the policy sets no limit for Book: Software architecture (30.00 EUR).',
+  );
+  assert.equal(
+    reason({ items: [item(45, 'transport', { description: 'Parking' })] }),
+    'Approved: the claim of 45.00 EUR matches the document. The policy sets no limit for Parking (45.00 EUR).',
+  );
+  const two = [item(250, 'transport', { description: 'Parking' }), item(125, 'other', { description: 'Toll' })];
+  mentions(reason({ currency: 'CZK', items: two }, 1500), 'the policy sets no limit for Parking; Toll (15.00 EUR).');
+  assert.ok(!reason(taxi('14:00')).includes('no limit'));
+  assert.ok(!reason({ items: [item(2, 'transport')], transportKind: 'public' }).includes('no limit'));
+});
