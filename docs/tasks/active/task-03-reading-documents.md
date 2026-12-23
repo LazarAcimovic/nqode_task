@@ -40,15 +40,15 @@ Not in scope: saved answers.
 Docs to update: Tech §2
 Verify: `node --test tests/retries.test.ts`
 
-- [ ] Request starts are at least 5 seconds apart, retries included; tests use a fake clock and
+- [x] Request starts are at least 5 seconds apart, retries included; tests use a fake clock and
       finish without real waiting.
-- [ ] HTTP 429, 500 and 503, network errors and timeouts are retried with the waits from PRD §7.
-- [ ] A longer wait asked for by the service is respected, from the `Retry-After` header and from
+- [x] HTTP 429, 500 and 503, network errors and timeouts are retried with the waits from PRD §7.
+- [x] A longer wait asked for by the service is respected, from the `Retry-After` header and from
       Gemini's `retryDelay` in the error body.
-- [ ] After the last retry the claim gets a failure with a reason, not an exception.
-- [ ] A refused key (400 with an invalid key message, 401 or 403) stops the run at once with a
+- [x] After the last retry the claim gets a failure with a reason, not an exception.
+- [x] A refused key (400 with an invalid key message, 401 or 403) stops the run at once with a
       clear message that does not contain the key.
-- [ ] After 3 claims in a row run out of retries, later claims fail at once without a request; a
+- [x] After 3 claims in a row run out of retries, later claims fail at once without a request; a
       success in between resets the count.
 - Commit (red): `test(extract): red for pacing and retries`
 - Commit (green): `feat(extract): request pacing and retries`

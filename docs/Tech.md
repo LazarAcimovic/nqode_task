@@ -36,7 +36,7 @@ properties, and imports name the `.ts` extension.
 
 ## 2. Layout
 
-> verified at 28e5e9b
+> verified at ca2e065
 
 ```
 AGENTS.md                 How agents work in this repo
