@@ -39,24 +39,24 @@ Not in scope: the wording of the reasoning.
 Docs to update: Tech §2
 Verify: `node --test tests/decision.test.ts`
 
-- [ ] The six steps run in the order of PRD §5.3; tests cover a duplicate that also breaks a
+- [x] The six steps run in the order of PRD §5.3; tests cover a duplicate that also breaks a
       rule, and a personal purchase over the large purchase limit.
-- [ ] Unusable facts give category `other`, the claimed amount and `MANUAL_REVIEW`. Line items
+- [x] Unusable facts give category `other`, the claimed amount and `MANUAL_REVIEW`. Line items
       that do not add up to the total, and accommodation without nights, count as unusable.
-- [ ] Duplicates are found by file hash, and by seller, number, date and total when the files
+- [x] Duplicates are found by file hash, and by seller, number, date and total when the files
       differ; letter case and extra spaces do not matter. Every copy knows the other claim ids.
-- [ ] A document that could not be read can still be a duplicate by file hash, and an empty
+- [x] A document that could not be read can still be a duplicate by file hash, and an empty
       document number never makes two documents equal.
-- [ ] Every rule in the PRD §5.5 table has a test that breaks it, and every limit has a test at
+- [x] Every rule in the PRD §5.5 table has a test that breaks it, and every limit has a test at
       the limit (passes) and one cent above it (broken).
-- [ ] A client meal without a client name uses the ordinary limit.
-- [ ] Public transport without a purpose is approved, but a wrong amount still rejects it.
-- [ ] On a mixed document each limit sees only its own category: a 140 EUR hotel invoice with a
+- [x] A client meal without a client name uses the ordinary limit.
+- [x] Public transport without a purpose is approved, but a wrong amount still rejects it.
+- [x] On a mixed document each limit sees only its own category: a 140 EUR hotel invoice with a
       110 EUR room, a 20 EUR dinner and 10 EUR parking is approved.
-- [ ] Equipment, software and services lines are added together for the large purchase limit.
-- [ ] A taxi at 22:00 and at 05:59 is a doubt; at 21:59 and at 06:00 it is not.
-- [ ] Text aimed at the AI, and a description that does not match a work purchase, are doubts.
-- [ ] All broken rules are reported, not only the first.
+- [x] Equipment, software and services lines are added together for the large purchase limit.
+- [x] A taxi at 22:00 and at 05:59 is a doubt; at 21:59 and at 06:00 it is not.
+- [x] Text aimed at the AI, and a description that does not match a work purchase, are doubts.
+- [x] All broken rules are reported, not only the first.
 - Commit (red): `test(policy): red for the decision steps`
 - Commit (green): `feat(policy): decision steps`
 

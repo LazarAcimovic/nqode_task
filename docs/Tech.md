@@ -36,7 +36,7 @@ properties, and imports name the `.ts` extension.
 
 ## 2. Layout
 
-> verified at 4f86219
+> verified at 1e8397a
 
 ```
 AGENTS.md                 How agents work in this repo
@@ -50,6 +50,8 @@ policy.json               Input: the policy limits
 rates.json                Input: exchange rates, with date and source
 src/facts.ts              Schema and type of the facts read from a document
 src/amounts.ts            Category and conversion to EUR
+src/duplicates.ts         Finds claims with the same document
+src/policy.ts             Policy stage: the decision and its reasons
 src/input.ts              Input stage: loads claims, limits, rates and PDF files
 src/money.ts              Amounts as whole cents
 tests/                    One test file per module
