@@ -202,7 +202,7 @@ test('explains the lines of an approval that have no limit', () => {
     'Approved: the claim of 45.00 EUR matches the document. The policy sets no limit for Parking (45.00 EUR).',
   );
   const two = [item(250, 'transport', { description: 'Parking' }), item(125, 'other', { description: 'Toll' })];
-  mentions(reason({ currency: 'CZK', items: two }, 1500), 'the policy sets no limit for Parking; Toll (15.00 EUR).');
+  mentions(reason({ currency: 'CZK', items: two }, 1500), 'The policy sets no limit for Parking; Toll (15.00 EUR).');
   assert.ok(!reason(taxi('14:00')).includes('no limit'));
   assert.ok(!reason({ items: [item(2, 'transport')], transportKind: 'public' }).includes('no limit'));
 });
