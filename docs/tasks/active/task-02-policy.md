@@ -75,5 +75,6 @@ Verify: `node --test tests/reasoning.test.ts`
 - [x] `MANUAL_REVIEW` says what the reviewer should check; duplicates list the other claim ids.
 - [x] `APPROVED` says why the claim passes, for example the limit it is within.
 - [x] No text contains `undefined`, `null`, `NaN` or a line break.
+- [ ] The text names only the categories on the document, the purchased items, the reason a taxi passes, and the description that lacks a purpose.
 - Commit (red): `test(policy): red for the reasoning text`
 - Commit (green): `feat(policy): reasoning text`

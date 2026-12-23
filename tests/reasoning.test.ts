@@ -25,10 +25,10 @@ const claim = (amountCents: number) => ({
   document: 'a.pdf',
 });
 
-function reason(overrides: Partial<Facts> = {}, claimedCents?: number, sameDocumentIds: string[] = []): string {
+function reason(overrides: Partial<Facts> = {}, claimedCents?: number, sameDocumentIds: string[] = [], description = 'x'): string {
   const read = facts(overrides);
   const claimed = claimedCents ?? Math.round(read.total * 100);
-  return decide(claim(claimed), { ok: true, facts: read }, sameDocumentIds, policy, rates).reasoning;
+  return decide({ ...claim(claimed), description }, { ok: true, facts: read }, sameDocumentIds, policy, rates).reasoning;
 }
 
 const failed = (detail: string, sameDocumentIds: string[] = []) =>
@@ -69,12 +69,55 @@ test('names every broken rule with its items, amounts and limits', () => {
     item(130, 'accommodation'),
   ];
   const text = reason({ items, nights: 1, purposeIsClear: false }, 100);
-  mentions(text, 'Rejected', '1.00 EUR', '175.00 EUR', 'alcohol (Wine)', 'Toothpaste', 'business purpose');
+  mentions(text, 'Rejected', '1.00 EUR', '175.00 EUR', 'alcohol (Wine)', 'Toothpaste', 'description "x"');
   mentions(text, '40.00 EUR', '30.00 EUR', '130.00 EUR', '1 night', '120.00 EUR per night');
 });
 
-test('says that a taxi ride is not shown to be for business', () => {
-  mentions(reason({ ...taxi('14:00'), purposeIsClear: false }), 'taxi ride is not shown to be for business');
+test('names only the categories on the document for a purchase within the limit', () => {
+  assert.equal(
+    reason({ items: [item(80, 'software')] }),
+    'Approved: the claim of 80.00 EUR matches the document. The cost of software is 80.00 EUR, within the 200.00 EUR limit.',
+  );
+  const items = [item(10, 'services'), item(20, 'equipment'), item(30, 'software')];
+  mentions(reason({ items }), 'The cost of equipment, software and services is 60.00 EUR');
+});
+
+test('names the categories and items of a large purchase and what to check', () => {
+  const items = [
+    item(450, 'equipment', { description: '14" laptop' }),
+    item(50, 'software', { description: 'Office suite license' }),
+    item(30, 'services', { description: 'Installation and setup' }),
+    item(5, 'other', { description: 'Bag' }),
+  ];
+  assert.equal(
+    reason({ items }),
+    'The cost of equipment, software and services (14" laptop, Office suite license, Installation and setup) is 530.00 EUR, over the 200.00 EUR limit. Check that this purchase was needed and approved in advance.',
+  );
+  mentions(reason({ items: [item(250, 'software')] }), 'The cost of software (software item) is 250.00 EUR');
+});
+
+test('says why an approved taxi ride passes', () => {
+  assert.equal(
+    reason(taxi('14:00')),
+    'Approved: the claim of 15.00 EUR matches the document. The taxi ride has a business purpose.',
+  );
+});
+
+test('quotes the description that does not say what the expense was for', () => {
+  const unclear = { purposeIsClear: false };
+  assert.equal(
+    reason(unclear, undefined, [], 'misc'),
+    'Rejected: the description "misc" does not say what the expense was for.',
+  );
+  assert.equal(
+    reason({ ...taxi('14:00'), ...unclear }, undefined, [], 'Ride'),
+    'Rejected: the description "Ride" does not show that the taxi ride was for business.',
+  );
+  assert.equal(
+    reason(unclear, undefined, [], '  '),
+    'Rejected: the claim has no description of what the expense was for.',
+  );
+  mentions(reason(unclear, undefined, [], 'two\nlines'), '"two lines"');
 });
 
 test('lists the other claims with the same document', () => {
