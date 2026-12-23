@@ -64,7 +64,7 @@ The first step that applies decides:
 | An invoice mixes categories | Each limit applies only to its own lines | 17 |
 | Client meal limit | Per document, not per person | 9 |
 | Taxi between 22:00 and 06:00 | Reviewed: the time is doubtful but proves nothing | 33 |
-| Part of a receipt is alcohol | The whole claim is rejected | 1 |
+| A receipt includes alcohol | The whole claim is rejected | 1 |
 | The business purpose is vague | Rejected | 11, 29 |
 
 The other choices and their reasons are in [docs/Decisions.md](docs/Decisions.md).

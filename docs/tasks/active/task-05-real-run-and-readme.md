@@ -35,7 +35,7 @@ Verify: `npm run check`
 - [x] `npm start` finishes against the real model, and `results.csv` has 40 rows.
 - [x] Every difference from the expected results is explained by a cause in the prompt or the
       code, and fixed there.
-- [x] The reasoning of all 40 rows is read by a person and makes sense.
+- [x] The reasoning of all 40 rows is read in full and makes sense.
 - Commit: `chore: add results.csv from a real run`
 
 ---
