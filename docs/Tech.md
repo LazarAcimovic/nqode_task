@@ -36,7 +36,7 @@ properties, and imports name the `.ts` extension.
 
 ## 2. Layout
 
-> verified at cd2bdbd
+> verified at 4819b2d
 
 ```
 AGENTS.md                 How agents work in this repo
@@ -61,6 +61,7 @@ src/input.ts              Input stage: loads claims, limits, rates and PDF files
 src/results.ts            Output stage: writes the results file
 src/pipeline.ts           Connects the stages for one project folder
 src/cli.ts                Entry point of npm start
+src/check.ts              Entry point of npm run check: the regression check
 src/money.ts              Amounts as whole cents
 tests/                    One test file per module
 cache/                    Saved answers, ignored by git
@@ -146,10 +147,11 @@ There is no deployment; the program runs locally.
 | Command | Does |
 |---|---|
 | `npm start` | Runs the pipeline and writes `results.csv` |
+| `npm run check` | Compares `results.csv` with `expected.csv` in the tests folder (PRD §4.5) |
 | `npm test` | Runs the tests; needs no key and no network |
 | `npm run typecheck` | Checks the types |
 
-`npm start -- <folder>` works on another folder instead of the project's own. That folder needs
+`npm start -- <folder>` and `npm run check -- <folder>` work on another folder instead of the project's own. For `npm start` that folder needs
 `claims.csv`, the documents folder, `policy.json` and `rates.json`; `.env` is read from it, and
 `results.csv` and the saved answers are written to it. A variable that is already set in the
 environment wins over `.env`.

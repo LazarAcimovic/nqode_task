@@ -41,10 +41,10 @@ Not in scope: the expected results themselves, which are 5.1.
 Docs to update: Tech §2, Tech §6
 Verify: `node --test tests/check.test.ts`
 
-- [ ] `npm run check` compares `results.csv` with `expected.csv` in the `tests` folder on category,
+- [x] `npm run check` compares `results.csv` with `expected.csv` in the `tests` folder on category,
       amount and decision.
-- [ ] Every difference shows the claim id, the column, the expected and the actual value.
-- [ ] A missing or an extra claim is a difference.
-- [ ] The exit code is 1 with differences and 0 without. The reasoning is not compared.
+- [x] Every difference shows the claim id, the column, the expected and the actual value.
+- [x] A missing or an extra claim is a difference.
+- [x] The exit code is 1 with differences and 0 without. The reasoning is not compared.
 - Commit (red): `test(output): red for the regression check`
 - Commit (green): `feat(output): regression check`
