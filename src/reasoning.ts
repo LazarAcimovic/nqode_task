@@ -15,6 +15,13 @@ const named = (items: string[]) => items.map((item) => oneLine(item) || 'unnamed
 const nightCount = (nights: number) => (nights === 1 ? '1 night' : `${nights} nights`);
 const meal = (client: string | null) => (client ? `the meal with ${oneLine(client)}` : 'the meal');
 
+function missingPurpose({ taxi, description }: Extract<Reason, { kind: 'noPurpose' }>): string {
+  const text = oneLine(description);
+  if (!text) return 'the claim has no description of what the expense was for';
+  const lack = taxi ? 'show that the taxi ride was for business' : 'say what the expense was for';
+  return `the description "${text}" does not ${lack}`;
+}
+
 // What was found. `amountCents` is the amount of the result.
 function finding(reason: Reason, amountCents: number): string {
   const claimedShown = `so the claimed ${eur(amountCents)} is shown`;
@@ -44,15 +51,13 @@ function finding(reason: Reason, amountCents: number): string {
     case 'personal':
       return `the document includes personal items (${named(reason.items)})`;
     case 'noPurpose':
-      return reason.taxi
-        ? 'the taxi ride is not shown to be for business'
-        : 'no business purpose is given for the expense';
+      return missingPurpose(reason);
     case 'mealOverLimit':
       return `${meal(reason.client)} of ${eur(reason.amountCents)} is over the ${eur(reason.limitCents)} limit`;
     case 'accommodationOverLimit':
       return `accommodation of ${eur(reason.amountCents)} for ${nightCount(reason.nights)} is over the limit of ${eur(reason.limitPerNightCents)} per night`;
     case 'largePurchase':
-      return `equipment, software and services of ${eur(reason.amountCents)} are over the ${eur(reason.limitCents)} limit`;
+      return `the cost of ${list(reason.categories)} (${named(reason.items)}) is ${eur(reason.amountCents)}, over the ${eur(reason.limitCents)} limit`;
     case 'nightTaxi':
       return `the taxi ride of ${eur(amountCents)} started at ${reason.time}, between ${reason.from} and ${reason.until}`;
     case 'mismatch':
@@ -75,7 +80,7 @@ function action(reason: Reason): string | undefined {
     case 'creditNote':
       return 'Check which payment it returns';
     case 'largePurchase':
-      return 'Check the purchase before it is paid';
+      return 'Check that this purchase was needed and approved in advance';
     case 'nightTaxi':
       return 'Confirm with the employee which business trip this was';
     case 'mismatch':
@@ -94,9 +99,11 @@ function passedCheck(check: Passed): string {
     case 'accommodation':
       return `accommodation of ${eur(check.amountCents)} for ${nightCount(check.nights)} is within the limit of ${eur(check.limitPerNightCents)} per night`;
     case 'purchase':
-      return `equipment, software and services of ${eur(check.amountCents)} are within the ${eur(check.limitCents)} limit`;
+      return `the cost of ${list(check.categories)} is ${eur(check.amountCents)}, within the ${eur(check.limitCents)} limit`;
     case 'publicTransport':
       return 'no business purpose is needed for public transport';
+    case 'taxi':
+      return 'the taxi ride has a business purpose';
   }
 }
 

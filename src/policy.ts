@@ -28,10 +28,16 @@ export type Reason =
     }
   | { kind: 'alcohol'; items: string[] }
   | { kind: 'personal'; items: string[] }
-  | { kind: 'noPurpose'; taxi: boolean }
+  | { kind: 'noPurpose'; taxi: boolean; description: string }
   | { kind: 'mealOverLimit'; amountCents: number; limitCents: number; client: string | null }
   | { kind: 'accommodationOverLimit'; amountCents: number; nights: number; limitPerNightCents: number }
-  | { kind: 'largePurchase'; amountCents: number; limitCents: number }
+  | {
+      kind: 'largePurchase';
+      categories: Category[];
+      items: string[];
+      amountCents: number;
+      limitCents: number;
+    }
   | { kind: 'nightTaxi'; time: string; from: string; until: string }
   | { kind: 'mismatch'; items: string[] }
   | { kind: 'aiText' };
@@ -40,8 +46,9 @@ export type Reason =
 export type Passed =
   | { kind: 'meal'; amountCents: number; limitCents: number; client: string | null }
   | { kind: 'accommodation'; amountCents: number; nights: number; limitPerNightCents: number }
-  | { kind: 'purchase'; amountCents: number; limitCents: number }
-  | { kind: 'publicTransport' };
+  | { kind: 'purchase'; categories: Category[]; amountCents: number; limitCents: number }
+  | { kind: 'publicTransport' }
+  | { kind: 'taxi' };
 
 export type Result = {
   id: string;
@@ -97,6 +104,13 @@ function toMoney(facts: Facts, rates: Rates): Money | undefined {
 
 const descriptions = (items: LineItem[]) => items.map((line) => line.description);
 
+// The categories that the large purchase limit adds together.
+const PURCHASE: Category[] = ['equipment', 'software', 'services'];
+
+const purchaseLines = (facts: Facts) => facts.items.filter((line) => PURCHASE.includes(line.category));
+const purchaseCategories = (facts: Facts) =>
+  PURCHASE.filter((category) => facts.items.some((line) => line.category === category));
+
 function toConversion(facts: Facts, policy: Policy): Conversion | null {
   if (facts.currency === 'EUR') return null;
   return {
@@ -135,7 +149,8 @@ function findBrokenRules(claim: Claim, facts: Facts, money: Money, policy: Polic
   if (personal.length > 0) broken.push({ kind: 'personal', items: descriptions(personal) });
 
   if (!facts.purposeIsClear && facts.transportKind !== 'public') {
-    broken.push({ kind: 'noPurpose', taxi: facts.transportKind === 'taxi' });
+    const taxi = facts.transportKind === 'taxi';
+    broken.push({ kind: 'noPurpose', taxi, description: claim.description });
   }
 
   const mealCents = money.inCategories('meal');
@@ -192,14 +207,16 @@ function findPassed(facts: Facts, money: Money, policy: Policy): Passed[] {
       limitPerNightCents: policy.accommodationPerNightLimitCents,
     });
   }
-  if (has('equipment', 'software', 'services')) {
+  if (has(...PURCHASE)) {
     passed.push({
       kind: 'purchase',
-      amountCents: money.inCategories('equipment', 'software', 'services'),
+      categories: purchaseCategories(facts),
+      amountCents: money.inCategories(...PURCHASE),
       limitCents: policy.largePurchaseLimitCents,
     });
   }
   if (facts.transportKind === 'public') passed.push({ kind: 'publicTransport' });
+  if (facts.transportKind === 'taxi') passed.push({ kind: 'taxi' });
   return passed;
 }
 
@@ -249,10 +266,16 @@ export function judge(
   const broken = findBrokenRules(claim, facts, money, policy);
   if (broken.length > 0) return verdict('REJECTED', broken);
 
-  const purchaseCents = money.inCategories('equipment', 'software', 'services');
+  const purchaseCents = money.inCategories(...PURCHASE);
   if (purchaseCents > policy.largePurchaseLimitCents) {
     return verdict('MANUAL_REVIEW', [
-      { kind: 'largePurchase', amountCents: purchaseCents, limitCents: policy.largePurchaseLimitCents },
+      {
+        kind: 'largePurchase',
+        categories: purchaseCategories(facts),
+        items: descriptions(purchaseLines(facts)),
+        amountCents: purchaseCents,
+        limitCents: policy.largePurchaseLimitCents,
+      },
     ]);
   }
 
