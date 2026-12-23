@@ -113,3 +113,15 @@ What I would add:
 - `tests/`: unit and command-line tests, and the expected results.
 - `docs/`: `PRD.md` (rules), `Tech.md` (code structure), `Decisions.md` (why), `tasks/` (the plan).
   Finished task files are kept in `docs/tasks/active/` on purpose.
+
+## How the application was built
+
+The assignment does not ask for this, but it shows the workflow.
+
+- **Application architecture:** Opus 5.6, as the main agent and orchestrator. It planned the
+  application with me, wrote the rules down in `docs/` and split the work into the tasks in
+  `docs/tasks/active/`.
+- **Task implementation:** a Sonnet subagent, one task at a time.
+- **Verification:** after each task, Opus checked the Sonnet report against the code, the tests and
+  the rules. If something was wrong, it found the cause and started a new Sonnet subagent to fix
+  it. This repeated until the whole program was done.
