@@ -226,7 +226,8 @@ function findPassed(facts: Facts, money: Money, policy: Policy): Passed[] {
   if (facts.transportKind === 'public') passed.push({ kind: 'publicTransport' });
   if (facts.transportKind === 'taxi') passed.push({ kind: 'taxi' });
   // Outside public transport and taxis, no rule limits these lines, so they are named.
-  if (facts.transportKind === 'none' && has(...NO_LIMIT)) {
+  const { transportKind } = facts;
+  if (transportKind !== 'public' && transportKind !== 'taxi' && has(...NO_LIMIT)) {
     const lines = facts.items.filter((line) => NO_LIMIT.includes(line.category));
     passed.push({ kind: 'noLimit', items: descriptions(lines), amountCents: money.inCategories(...NO_LIMIT) });
   }
