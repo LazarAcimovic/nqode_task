@@ -36,7 +36,7 @@ properties, and imports name the `.ts` extension.
 
 ## 2. Layout
 
-> verified at a3a3e37
+> verified at cd2bdbd
 
 ```
 AGENTS.md                 How agents work in this repo
@@ -48,6 +48,7 @@ tsconfig.json             Type checking settings
 .env.example              Template for the API key file
 policy.json               Input: the policy limits
 rates.json                Input: exchange rates, with date and source
+results.csv               Output of a run
 src/facts.ts              Schema and type of the facts read from a document
 src/amounts.ts            Category and conversion to EUR
 src/duplicates.ts         Finds claims with the same document
@@ -57,6 +58,9 @@ src/prompt.ts             The instructions sent with every document
 src/gemini.ts             Extract stage: asks the model for the facts
 src/cache.ts              Saved answers as JSON files
 src/input.ts              Input stage: loads claims, limits, rates and PDF files
+src/results.ts            Output stage: writes the results file
+src/pipeline.ts           Connects the stages for one project folder
+src/cli.ts                Entry point of npm start
 src/money.ts              Amounts as whole cents
 tests/                    One test file per module
 cache/                    Saved answers, ignored by git
@@ -137,8 +141,18 @@ request. A file that does not pass the `zod` check is ignored.
 |---|---|
 | `GEMINI_API_KEY` | Gemini API key, read from `.env` (per D-025) |
 
-There is no deployment; the program runs locally. The task that creates the run commands
-documents them here and in the README.
+There is no deployment; the program runs locally.
+
+| Command | Does |
+|---|---|
+| `npm start` | Runs the pipeline and writes `results.csv` |
+| `npm test` | Runs the tests; needs no key and no network |
+| `npm run typecheck` | Checks the types |
+
+`npm start -- <folder>` works on another folder instead of the project's own. That folder needs
+`claims.csv`, the documents folder, `policy.json` and `rates.json`; `.env` is read from it, and
+`results.csv` and the saved answers are written to it. A variable that is already set in the
+environment wins over `.env`.
 
 ## 7. What is intentionally simple
 

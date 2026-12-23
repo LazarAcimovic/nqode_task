@@ -19,16 +19,16 @@ Not in scope: a real run against the model.
 Docs to update: Tech §2, Tech §6
 Verify: `node --test tests/pipeline.test.ts`
 
-- [ ] `npm start` runs the pipeline on the files in the project folder.
-- [ ] `results.csv` has exactly the columns of PRD §6 and one row per claim, in input order, with
+- [x] `npm start` runs the pipeline on the files in the project folder.
+- [x] `results.csv` has exactly the columns of PRD §6 and one row per claim, in input order, with
       amounts such as `22.00` and `-20.00`, and quotes around text with commas.
-- [ ] A test runs the whole pipeline in a temporary folder with a fake model and covers all three
+- [x] A test runs the whole pipeline in a temporary folder with a fake model and covers all three
       decisions, a duplicate pair and an unreadable PDF.
-- [ ] A failure for one claim does not stop the others.
-- [ ] A missing key stops before any request, with a message that says how to set it, exit code 1
+- [x] A failure for one claim does not stop the others.
+- [x] A missing key stops before any request, with a message that says how to set it, exit code 1
       and an untouched `results.csv`. A refused key does the same.
-- [ ] The file is replaced only when all results are ready.
-- [ ] Progress appears for each claim, and the final count per decision at the end.
+- [x] The file is replaced only when all results are ready.
+- [x] Progress appears for each claim, and the final count per decision at the end.
 - Commit (red): `test(output): red for running the pipeline`
 - Commit (green): `feat(output): run the pipeline and write results.csv`
 

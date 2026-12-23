@@ -19,15 +19,27 @@ export type Claim = {
   document: string;
 };
 
+// Parses the text of a file, naming the file when it cannot be parsed.
+function parseFile<Parsed>(path: string, parseText: (text: string) => Parsed): Parsed {
+  const text = readFileSync(path, 'utf8');
+  try {
+    return parseText(text);
+  } catch (error) {
+    throw new Error(`${path}: ${(error as Error).message}`);
+  }
+}
+
 export function loadClaims(path: string): Claim[] {
-  const rows = parse<ClaimRow>(readFileSync(path, 'utf8'), {
-    bom: true,
-    columns: (header: string[]) => {
-      const missing = CLAIM_COLUMNS.find((column) => !header.includes(column));
-      if (missing) throw new Error(`${path}: missing column ${missing}`);
-      return header;
-    },
-  });
+  const rows = parseFile(path, (text) =>
+    parse<ClaimRow>(text, {
+      bom: true,
+      columns: (header: string[]) => {
+        const missing = CLAIM_COLUMNS.find((column) => !header.includes(column));
+        if (missing) throw new Error(`missing column ${missing}`);
+        return header;
+      },
+    }),
+  );
 
   const ids = new Set<string>();
   return rows.map((row, index) => {
@@ -55,7 +67,7 @@ export function loadClaims(path: string): Claim[] {
 }
 
 function loadJson<Schema extends z.ZodType>(path: string, schema: Schema): z.output<Schema> {
-  const result = schema.safeParse(JSON.parse(readFileSync(path, 'utf8')));
+  const result = schema.safeParse(parseFile(path, (text): unknown => JSON.parse(text)));
   if (!result.success) throw new Error(`${path}: ${z.prettifyError(result.error)}`);
   return result.data;
 }
