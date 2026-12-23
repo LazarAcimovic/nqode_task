@@ -12,7 +12,7 @@ count, and it only changes when the shape of what remains changes.
 | Task | Title | Progress | What's left | Depends on | Blocks | File |
 |---|---|---|---|---|---|---|
 | Task 1 | Setup and input | 2/2 | Nothing | Nothing | Tasks 2, 3, 4, 5 | [task-01-setup-and-input.md](task-01-setup-and-input.md) |
-| Task 2 | Policy | 2/3 | Text for lines without a limit | Task 1 | Tasks 4, 5 | [task-02-policy.md](task-02-policy.md) |
+| Task 2 | Policy | 3/3 | Nothing | Task 1 | Tasks 4, 5 | [task-02-policy.md](task-02-policy.md) |
 | Task 3 | Reading documents with the AI model | 3/3 | Nothing | Tasks 1, 2 | Tasks 4, 5 | [task-03-reading-documents.md](task-03-reading-documents.md) |
 | Task 4 | Command-line program | 2/2 | Nothing | Tasks 2, 3 | Task 5 | [task-04-command-line-program.md](task-04-command-line-program.md) |
 | Task 5 | Real run and README | 3/3 | Nothing | Task 4 | Nothing | [task-05-real-run-and-readme.md](task-05-real-run-and-readme.md) |

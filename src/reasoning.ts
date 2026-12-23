@@ -103,6 +103,8 @@ function passedCheck(check: Passed): string {
       return `accommodation of ${eur(check.amountCents)} for ${nightCount(check.nights)} is within the limit of ${eur(check.limitPerNightCents)} per night`;
     case 'purchase':
       return `the cost of ${list(check.categories)} is ${eur(check.amountCents)}, within the ${eur(check.limitCents)} limit`;
+    case 'noLimit':
+      return `the policy sets no limit for ${named(check.items)} (${eur(check.amountCents)})`;
     case 'publicTransport':
       return 'no business purpose is needed for public transport';
     case 'taxi':

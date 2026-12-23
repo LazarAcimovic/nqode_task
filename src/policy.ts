@@ -48,6 +48,7 @@ export type Passed =
   | { kind: 'meal'; amountCents: number; limitCents: number; client: string | null }
   | { kind: 'accommodation'; amountCents: number; nights: number; limitPerNightCents: number }
   | { kind: 'purchase'; categories: Category[]; amountCents: number; limitCents: number }
+  | { kind: 'noLimit'; items: string[]; amountCents: number }
   | { kind: 'publicTransport' }
   | { kind: 'taxi' };
 
@@ -107,6 +108,9 @@ const descriptions = (items: LineItem[]) => items.map((line) => line.description
 
 // The categories that the large purchase limit adds together.
 const PURCHASE: Category[] = ['equipment', 'software', 'services'];
+
+// The categories that have no limit.
+const NO_LIMIT: Category[] = ['transport', 'other'];
 
 const purchaseLines = (facts: Facts) => facts.items.filter((line) => PURCHASE.includes(line.category));
 const purchaseCategories = (facts: Facts) =>
@@ -221,6 +225,11 @@ function findPassed(facts: Facts, money: Money, policy: Policy): Passed[] {
   }
   if (facts.transportKind === 'public') passed.push({ kind: 'publicTransport' });
   if (facts.transportKind === 'taxi') passed.push({ kind: 'taxi' });
+  // Outside public transport and taxis, no rule limits these lines, so they are named.
+  if (facts.transportKind === 'none' && has(...NO_LIMIT)) {
+    const lines = facts.items.filter((line) => NO_LIMIT.includes(line.category));
+    passed.push({ kind: 'noLimit', items: descriptions(lines), amountCents: money.inCategories(...NO_LIMIT) });
+  }
   return passed;
 }
 
