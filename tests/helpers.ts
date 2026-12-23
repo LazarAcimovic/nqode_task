@@ -28,3 +28,42 @@ export function facts(overrides: Partial<Facts> = {}): Facts {
     ...overrides,
   };
 }
+
+export type SentRequest = { url: string; headers: Headers; body: any; signal: AbortSignal; at: number };
+
+type Reply = Response | Error | ((signal: AbortSignal) => Promise<Response>);
+
+// A stand-in for the model service with its own clock, so no test waits for real time.
+export function fakeService(...replies: Reply[]) {
+  const requests: SentRequest[] = [];
+  const waits: number[] = [];
+  let time = 0;
+  return {
+    requests,
+    waits,
+    apiKey: 'test-key',
+    now: () => time,
+    wait: async (milliseconds: number) => {
+      waits.push(milliseconds);
+      time += milliseconds;
+    },
+    fetch: (async (url: string | URL | Request, init: RequestInit) => {
+      const signal = init.signal as AbortSignal;
+      const body = JSON.parse(init.body as string);
+      requests.push({ url: String(url), headers: new Headers(init.headers), body, signal, at: time });
+      const reply = replies.shift();
+      if (reply === undefined) throw new Error('the test has no reply left');
+      if (reply instanceof Error) throw reply;
+      return typeof reply === 'function' ? reply(signal) : reply;
+    }) as typeof fetch,
+  };
+}
+
+export function answer(content: string | object, finishReason = 'STOP'): Response {
+  const text = typeof content === 'string' ? content : JSON.stringify(content);
+  return Response.json({ candidates: [{ finishReason, content: { parts: [{ text }] } }] });
+}
+
+export function failure(status: number, error: object = {}, headers: Record<string, string> = {}): Response {
+  return Response.json({ error }, { status, headers });
+}
