@@ -36,14 +36,14 @@ Not in scope: calling the model, applying any rule.
 Docs to update: Tech §2
 Verify: `node --test tests/input.test.ts`
 
-- [ ] `claims.csv` loads into claims with amounts in whole cents: `22`, `22.00`, `24.8` and
+- [x] `claims.csv` loads into claims with amounts in whole cents: `22`, `22.00`, `24.8` and
       `-20.00` all work, and quoted descriptions with commas and names such as `Đorđe` survive.
-- [ ] A missing column, an amount that is not a number, or a repeated id stops with a message
+- [x] A missing column, an amount that is not a number, or a repeated id stops with a message
       that names the row or column.
-- [ ] `policy.json` holds every limit from PRD §5.5, PRD §5.6 and PRD §5.7, and is checked on load.
-- [ ] `rates.json` holds units of each currency per 1 EUR, with the date and source, and is
+- [x] `policy.json` holds every limit from PRD §5.5, PRD §5.6 and PRD §5.7, and is checked on load.
+- [x] `rates.json` holds units of each currency per 1 EUR, with the date and source, and is
       checked on load.
-- [ ] A readable PDF loads with its bytes and a SHA-256 hash.
-- [ ] A PDF that is missing, empty or not a PDF gives a reason instead of an exception.
+- [x] A readable PDF loads with its bytes and a SHA-256 hash.
+- [x] A PDF that is missing, empty or not a PDF gives a reason instead of an exception.
 - Commit (red): `test(input): red for loading claims, policy, rates and documents`
 - Commit (green): `feat(input): load claims, policy, rates and documents`

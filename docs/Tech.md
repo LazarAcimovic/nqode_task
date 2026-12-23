@@ -36,7 +36,7 @@ properties, and imports name the `.ts` extension.
 
 ## 2. Layout
 
-> verified at 4ffe88b
+> verified at a1a44a2
 
 ```
 AGENTS.md                 How agents work in this repo
@@ -46,6 +46,11 @@ documents/                Input: 40 PDF documents
 package.json              Dependencies and the test and typecheck commands
 tsconfig.json             Type checking settings
 .env.example              Template for the API key file
+policy.json               Input: the policy limits
+rates.json                Input: exchange rates, with date and source
+src/input.ts              Input stage: loads claims, limits, rates and PDF files
+src/money.ts              Amounts as whole cents
+tests/                    One test file per module
 docs/                     Overview, PRD, Tech, Decisions
 docs/tasks/               Task template, open and finished tasks
 docs/refactors/           Refactor template, open campaigns, archive
@@ -56,7 +61,7 @@ scripts/section-map.mjs   Prints section line numbers at session start
 .gitignore, .gitattributes  Ignored files and line endings
 ```
 
-There is no application code yet. The task that adds a folder adds it here in the same commit.
+The task that adds a folder adds it here in the same commit.
 
 ## 3. Stages
 

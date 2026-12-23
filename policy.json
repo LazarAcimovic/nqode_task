@@ -1,0 +1,9 @@
+{
+  "mealLimitEur": 30,
+  "clientMealLimitEur": 80,
+  "accommodationPerNightLimitEur": 120,
+  "largePurchaseLimitEur": 200,
+  "conversionTolerancePercent": 2,
+  "nightTaxiFrom": "22:00",
+  "nightTaxiUntil": "06:00"
+}
